@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SMART TAYLOR FOR WOMEN - 3D AI Pattern</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="main-container">
+  <header>
+    <h1>SMART TAYLOR FOR WOMEN</h1>
+    <p class="subtitle">AI 3D Pattern Generator + Estimasi Kain Integral</p>
+  </header>
+
+  <div class="container">
+    <div class="form-section">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Jenis Pakaian:</label>
+          <select id="jenis" onchange="updateForm()">
+            <option value="dress">Dress</option>
+            <option value="rok">Rok</option>
+            <option value="blouse">Blouse</option>
+          </select>
+        </div>
+        
+        <div class="form-group">
+          <label>Model:</label>
+          <select id="model"></select>
+        </div>
+      </div>
+
+      <div id="formUkuran" class="measurements-section"></div>
+
+      <div class="keterangan">
+        <b>Ukuran dalam cm</b>
+        <div class="keterangan-grid">
+          <span>LD = Lingkar Dada</span>
+          <span>LP = Lingkar Pinggang</span>
+          <span>LB = Lingkar Pinggul</span>
+          <span>TP = Tinggi Pinggul</span>
+          <span>LBH = Lebar Bahu</span>
+          <span>PL = Panjang Lengan</span>
+        </div>
+      </div>
+
+      <button onclick="runAI()" class="generate-btn">
+        Generate 3D + Hitung Kain
+      </button>
+    </div>
+
+    <div id="hasil" class="hasil-section">
+      <div>Isi ukuran lalu klik Generate!</div>
+    </div>
+
+    <div class="three-section">
+      <h3>Preview 3D Realistik</h3>
+      <div class="three-controls">
+        <button id="toggleDetail" class="toggle-btn" onclick="toggleDetail()"> 
+          Lihat Perhitungan Integral
+        </button>
+      </div>
+      <div id="threeContainer" style="width:100%; height:600px; margin-top:30px; border-radius:15px; overflow:hidden; box-shadow:0 10px 40px rgba(0,0,0,0.3);"></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128/examples/js/controls/OrbitControls.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
